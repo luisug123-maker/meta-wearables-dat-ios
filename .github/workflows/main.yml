@@ -5,10 +5,16 @@ on:
 
 jobs:
   build:
-    runs-on: macos-15-intel
+    runs-on: macos-26-intel
+
     steps:
       - name: Descargar código
         uses: actions/checkout@v4
+
+      - name: Verificar Xcode y Swift
+        run: |
+          xcodebuild -version
+          swift --version
 
       - name: Compilar proyecto CameraAccess
         run: |
@@ -18,19 +24,15 @@ jobs:
             -configuration Release \
             -destination 'generic/platform=iOS' \
             -derivedDataPath build \
-            CODE_SIGN_IDENTITY="" \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGNING_ALLOWED=NO \
-            DEVELOPMENT_TEAM="" \
-            PROVISIONING_PROFILE_SPECIFIER=""
+            CODE_SIGNING_ALLOWED=NO
 
-      - name: Empaquetar archivo .ipa
+      - name: Empaquetar archivo IPA
         run: |
           mkdir -p Payload
           cp -r build/Build/Products/Release-iphoneos/*.app Payload/
           zip -r CameraAccess.ipa Payload
 
-      - name: Subir archivo .ipa
+      - name: Subir archivo IPA
         uses: actions/upload-artifact@v4
         with:
           name: CameraAccess-IPA
