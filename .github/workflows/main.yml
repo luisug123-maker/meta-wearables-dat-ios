@@ -12,14 +12,17 @@ jobs:
 
       - name: Compilar proyecto CameraAccess
         run: |
-          xcodebuild -project samples/CameraAccess/CameraAccess.xcodeproj \
+          xcodebuild build \
+            -project samples/CameraAccess/CameraAccess.xcodeproj \
             -scheme CameraAccess \
             -configuration Release \
-            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
             -derivedDataPath build \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGNING_ALLOWED=NO
+            CODE_SIGNING_ALLOWED=NO \
+            DEVELOPMENT_TEAM="" \
+            PROVISIONING_PROFILE_SPECIFIER=""
 
       - name: Empaquetar archivo .ipa
         run: |
